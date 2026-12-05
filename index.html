@@ -49,6 +49,10 @@
   @media (max-aspect-ratio: 4/5) {
     .bg .v-main { object-position: 70% center; }
   }
+  /* Phones get their own upright, sharp video (hero-phone.mp4), already framed — so keep it centred */
+  @media (max-width: 720px) {
+    .bg .v-main { object-position: center center; }
+  }
   .bg::after {
     content: ""; position: absolute; inset: 0; opacity: var(--shade, 0); transition: opacity .2s linear;
     background:
@@ -172,7 +176,7 @@
 <body>
   <div class="bg" aria-hidden="true">
     <video class="v-main" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg">
-      <source src="hero-540.mp4" type="video/mp4" media="(max-width: 720px)">
+      <source src="hero-phone.mp4" type="video/mp4" media="(max-width: 720px)">
       <source src="hero-1080.mp4" type="video/mp4">
     </video>
   </div>
@@ -272,3 +276,4 @@
 </script>
 </body>
 </html>
+
